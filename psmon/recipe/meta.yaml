@@ -1,5 +1,5 @@
 {% set name = "psmon" %}
-{% set version = "1.0.11" %}
+{% set version = "1.0.12" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://github.com/slaclab/{{ name }}/archive/{{ version }}.tar.gz 
-  sha256: 2131d24895d63f129a8a587d5cd1dfc49384f59f37f79fdfef192b8a34485e00
+  sha256: e9dc5cd1bc408ff04d8a05832efea4e8bf76fd50bc7af24b318d3da9195ec2a9
 
 build:
   skip: True  # [win or osx]
