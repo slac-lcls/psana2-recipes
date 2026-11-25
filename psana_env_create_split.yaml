@@ -88,6 +88,7 @@ dependencies:
    - opentelemetry-exporter-otlp-proto-grpc
    - caproto
    - mcp
+   - textual
 #
 # NOTE: The current repository was created in this way:
 #
