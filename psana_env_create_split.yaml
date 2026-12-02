@@ -98,3 +98,13 @@ dependencies:
 #
 # Solve verified 2026-12-02 on PC107338 (mamba 2.9.0, one step, ~1 min) with:
 #   CONDA_OVERRIDE_GLIBC=2.28 mamba env create -n psana_20261202 -f psana_env_create_split.yaml --dry-run
+#
+# Why nodefaults (replaced "defaults" in channels):
+#   1. Matches what was built: all 646 packages in psana_20260904.txt came from
+#      conda-forge (642) or lcls-ii (4), none from defaults.
+#   2. Avoids mixing Anaconda (defaults) and conda-forge builds, which can break
+#      shared libraries or the solve.
+#   3. Licensing: Anaconda's channels fall under its terms of service (may need a
+#      paid license at SLAC's size); conda-forge is free.
+#   4. Consistent with daq_env_create_split.yaml, which already uses nodefaults.
+#   It also stops conda adding defaults from a user's .condarc.
