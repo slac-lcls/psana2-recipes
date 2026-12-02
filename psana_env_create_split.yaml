@@ -1,9 +1,9 @@
 channels:
   - conda-forge
-  - defaults
+  - nodefaults
 dependencies:
-  - python <3.14
-  - setuptools 
+  - python=3.13
+  - setuptools
   - cmake
   - make
   - compilers
@@ -14,7 +14,7 @@ dependencies:
   - pytest
   - curl
   - mypy_extensions
-  - h5py 
+  - h5py
   - htop
   - pyzmq
   - zeromq
@@ -23,7 +23,7 @@ dependencies:
   - readline
   - dill
   - flake8
-  - opencv
+  - opencv=5.0.0
   - scikit-learn
   - rapidjson
   - jedi
@@ -32,13 +32,10 @@ dependencies:
   - meson
   - meson-python
   - requests
-  - lcls-ii::prometheus-cpp
+  - prometheus-cpp   # conda-forge; lcls-ii only has 0.6-0.9 (needs libcurl<8, unsolvable)
   - prometheus_client
   - pyabel
-#  - git-lfs
-#  - git
   - scikit-image
-#  - pytables
   - openmpi
   - holoviews
   - panel
@@ -48,22 +45,21 @@ dependencies:
   - pyepics
   - rich
   - jupyterlab
-  - dask
+  - dask=2026.8.0
   - dask-jobqueue
-  - distributed
+  - distributed=2026.8.0
   - notebook
   - eigen
   - kafka-python
   - lark
-  - nlohmann_json 
+  - nlohmann_json
   - bson
-  - dill
   - pint
   - qtpy
   - mypy
   - numba
   - pytest-qt
-  - pytest-asyncio 
+  - pytest-asyncio
   - sympy
   - pygraphviz
   - setproctitle
@@ -76,24 +72,26 @@ dependencies:
   - pyfai-base
   - hatchling
   - pkg-config
-#  - amityping
-#  - psmon
-#  - krtc
-#  - p4p
-#  - scikit-beam
-#  - lclsgeom
-#  - networkfox
-   - opentelemetry-api
-   - opentelemetry-sdk
-   - opentelemetry-exporter-otlp-proto-grpc
-   - caproto
-   - mcp
-   - textual
+  # Pins: opentelemetry/opencv/dask/pyarrow share libabseil; unpinned, the solve hangs.
+  # Versions from psana_20260904.txt (pyarrow 26 needs zstd 1.6, which conflicts).
+  - opentelemetry-api=1.44
+  - opentelemetry-sdk=1.44
+  - opentelemetry-exporter-otlp-proto-grpc=1.44
+  - pyarrow=25
+  - caproto
+  - mcp
+  - textual
+  # previously installed in separate steps after env create
+  - git
+  - git-lfs
+  - pytables
+  - krtc
+  - p4p
+  - scikit-beam
+  - lcls-ii::amityping
+  - lcls-ii::psmon
+  - lcls-ii::lclsgeom
+  - lcls-ii::networkfox
 #
-# NOTE: The current repository was created in this way:
-#
-# - CONDA_OVERRIDE_GLIBC=2.17 conda env create  -n psana_20260405 --file psana_env_create_split.yamlCONDA_OVERRIDE_GLIBC=2.17 conda env create  -n psana_20260329 --file psana_env_create_split.yaml
-#  - conda activate 20260405
-#  - CONDA_OVERRIDE_GLIBC=2.17 conda install -c conda-forge git-lfs pytables
-#  - CONDA_OVERRIDE_GLIBC=2.17 conda install -c conda-forge "git<2.50"
-#  - CONDA_OVERRIDE_GLIBC=2.17 conda install -c lcls-ii -c conda-forge amityping psmon krtc p4p scikit-beam lclsgeom networkfox
+# Create (solve for RHEL8 glibc 2.28, whatever machine runs it):
+#   CONDA_OVERRIDE_GLIBC=2.28 conda env create -n psana_<YYYYMMDD> -f psana_env_create_split.yaml
