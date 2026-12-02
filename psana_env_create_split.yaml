@@ -95,3 +95,6 @@ dependencies:
 #
 # Create (solve for RHEL8 glibc 2.28, whatever machine runs it):
 #   CONDA_OVERRIDE_GLIBC=2.28 conda env create -n psana_<YYYYMMDD> -f psana_env_create_split.yaml
+#
+# Solve verified 2026-12-02 on PC107338 (mamba 2.9.0, one step, ~1 min) with:
+#   CONDA_OVERRIDE_GLIBC=2.28 mamba env create -n psana_20261202 -f psana_env_create_split.yaml --dry-run
