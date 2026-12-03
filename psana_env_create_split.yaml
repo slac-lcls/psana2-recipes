@@ -2,7 +2,7 @@ channels:
   - conda-forge
   - nodefaults
 dependencies:
-  - python=3.13
+  - python=3.13   # keep pinned; with "python <3.14" the solve did not finish (2026-12-02)
   - setuptools
   - cmake
   - make
@@ -23,7 +23,7 @@ dependencies:
   - readline
   - dill
   - flake8
-  - opencv=5.0.0
+  - opencv
   - scikit-learn
   - rapidjson
   - jedi
@@ -45,9 +45,9 @@ dependencies:
   - pyepics
   - rich
   - jupyterlab
-  - dask=2026.8.0
+  - dask
   - dask-jobqueue
-  - distributed=2026.8.0
+  - distributed
   - notebook
   - eigen
   - kafka-python
@@ -72,12 +72,9 @@ dependencies:
   - pyfai-base
   - hatchling
   - pkg-config
-  # Pins: opentelemetry/opencv/dask/pyarrow share libabseil; unpinned, the solve hangs.
-  # Versions from psana_20260904.txt (pyarrow 26 needs zstd 1.6, which conflicts).
-  - opentelemetry-api=1.44
-  - opentelemetry-sdk=1.44
-  - opentelemetry-exporter-otlp-proto-grpc=1.44
-  - pyarrow=25
+  - opentelemetry-api
+  - opentelemetry-sdk
+  - opentelemetry-exporter-otlp-proto-grpc
   - caproto
   - mcp
   - textual
@@ -96,8 +93,13 @@ dependencies:
 # Create (solve for RHEL8 glibc 2.28, whatever machine runs it):
 #   CONDA_OVERRIDE_GLIBC=2.28 conda env create -n psana_<YYYYMMDD> -f psana_env_create_split.yaml
 #
-# Solve verified 2026-12-02 on PC107338 (mamba 2.9.0, one step, ~1 min) with:
-#   CONDA_OVERRIDE_GLIBC=2.28 mamba env create -n psana_20261202 -f psana_env_create_split.yaml --dry-run
+# Faster, same result:
+#   CONDA_OVERRIDE_GLIBC=2.28 mamba env create -n psana_<YYYYMMDD> -f psana_env_create_split.yaml
+#
+# Solve verified 2026-12-03 on PC107338 (mamba 2.9.0, one step, ~11 s) with:
+#   CONDA_OVERRIDE_GLIBC=2.28 mamba env create -n psana_20261203 -f psana_env_create_split.yaml --dry-run
+# Only python is pinned. Picked e.g. opencv 5.1.0, dask 2026.11.0, opentelemetry 1.45.1,
+# pyarrow 26.0.1, mcp 2.3.0, sysroot_linux-64 2.28.
 #
 # Why nodefaults (replaced "defaults" in channels):
 #   1. Matches what was built: all 646 packages in psana_20260904.txt came from
