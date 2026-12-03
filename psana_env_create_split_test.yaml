@@ -1,0 +1,112 @@
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.13   # keep pinned; with "python <3.14" the solve did not finish (2026-12-02)
+  - setuptools
+  - cmake
+  - make
+  - compilers
+  - numpy
+  - mpi4py   # psana packages (legion is optional)
+  - cython
+  - matplotlib
+  - pytest
+  - curl
+  - mypy_extensions
+  - h5py
+  - htop
+  - pyzmq
+  - zeromq
+  - pyqt
+  - pyqtgraph
+  - readline
+  - dill
+  - flake8
+  - opencv
+  - scikit-learn
+  - rapidjson
+  - jedi
+  - transitions
+  - ipython
+  - meson
+  - meson-python
+  - requests
+  - prometheus-cpp   # conda-forge; lcls-ii only has 0.6-0.9 (needs libcurl<8, unsolvable)
+  - prometheus_client
+  - pyabel
+  - scikit-image
+  - openmpi
+  - holoviews
+  - panel
+  - xarray
+  - ipympl
+  - ipywidgets
+  - pyepics
+  - rich
+  - jupyterlab
+  - dask
+  - dask-jobqueue
+  - distributed
+  - notebook
+  - eigen
+  - kafka-python
+  - lark
+  - nlohmann_json
+  - bson
+  - pint
+  - qtpy
+  - mypy
+  - numba
+  - pytest-qt
+  - pytest-asyncio
+  - sympy
+  - pygraphviz
+  - setproctitle
+  - pyfftw
+  - qtconsole
+  - qasync
+  - seaborn
+  - statsmodels
+  - pydantic
+  - pyfai-base
+  - hatchling
+  - pkg-config
+  - opentelemetry-api
+  - opentelemetry-sdk
+  - opentelemetry-exporter-otlp-proto-grpc
+  - caproto
+  - mcp
+  - textual
+  # previously installed in separate steps after env create
+  - git
+  - git-lfs
+  - pytables
+  - krtc
+  - p4p
+  - scikit-beam
+  - lcls-ii::amityping
+  - lcls-ii::psmon
+  - lcls-ii::lclsgeom
+  - lcls-ii::networkfox
+#
+# Create (solve for RHEL8 glibc 2.28, whatever machine runs it):
+#   CONDA_OVERRIDE_GLIBC=2.28 conda env create -n psana_<YYYYMMDD> -f psana_env_create_split_test.yaml
+#
+# Faster, same result:
+#   CONDA_OVERRIDE_GLIBC=2.28 mamba env create -n psana_<YYYYMMDD> -f psana_env_create_split_test.yaml
+#
+# Solve verified 2026-12-03 on PC107338 (mamba 2.9.0, one step, ~11 s) with:
+#   CONDA_OVERRIDE_GLIBC=2.28 mamba env create -n psana_20261203 -f psana_env_create_split_test.yaml --dry-run
+# Only python is pinned. Picked e.g. opencv 5.1.0, dask 2026.11.0, opentelemetry 1.45.1,
+# pyarrow 26.0.1, mcp 2.3.0, sysroot_linux-64 2.28.
+#
+# Why nodefaults (replaced "defaults" in channels):
+#   1. Matches what was built: all 646 packages in psana_20260904.txt came from
+#      conda-forge (642) or lcls-ii (4), none from defaults.
+#   2. Avoids mixing Anaconda (defaults) and conda-forge builds, which can break
+#      shared libraries or the solve.
+#   3. Licensing: Anaconda's channels fall under its terms of service (may need a
+#      paid license at SLAC's size); conda-forge is free.
+#   4. Consistent with daq_env_create_split.yaml, which already uses nodefaults.
+#   It also stops conda adding defaults from a user's .condarc.
