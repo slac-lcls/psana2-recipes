@@ -1,9 +1,9 @@
 channels:
   - conda-forge
-  - nodefaults
+  - defaults
 dependencies:
-  - python=3.13   # keep pinned; with "python <3.14" the solve did not finish (2026-12-02)
-  - setuptools
+  - python <3.14
+  - setuptools 
   - cmake
   - make
   - compilers
@@ -14,7 +14,7 @@ dependencies:
   - pytest
   - curl
   - mypy_extensions
-  - h5py
+  - h5py 
   - htop
   - pyzmq
   - zeromq
@@ -32,10 +32,13 @@ dependencies:
   - meson
   - meson-python
   - requests
-  - prometheus-cpp   # conda-forge; lcls-ii only has 0.6-0.9 (needs libcurl<8, unsolvable)
+  - lcls-ii::prometheus-cpp
   - prometheus_client
   - pyabel
+#  - git-lfs
+#  - git
   - scikit-image
+#  - pytables
   - openmpi
   - holoviews
   - panel
@@ -52,14 +55,15 @@ dependencies:
   - eigen
   - kafka-python
   - lark
-  - nlohmann_json
+  - nlohmann_json 
   - bson
+  - dill
   - pint
   - qtpy
   - mypy
   - numba
   - pytest-qt
-  - pytest-asyncio
+  - pytest-asyncio 
   - sympy
   - pygraphviz
   - setproctitle
@@ -72,41 +76,24 @@ dependencies:
   - pyfai-base
   - hatchling
   - pkg-config
-  - opentelemetry-api
-  - opentelemetry-sdk
-  - opentelemetry-exporter-otlp-proto-grpc
-  - caproto
-  - mcp
-  - textual
-  # previously installed in separate steps after env create
-  - git
-  - git-lfs
-  - pytables
-  - krtc
-  - p4p
-  - scikit-beam
-  - lcls-ii::amityping
-  - lcls-ii::psmon
-  - lcls-ii::lclsgeom
-  - lcls-ii::networkfox
+#  - amityping
+#  - psmon
+#  - krtc
+#  - p4p
+#  - scikit-beam
+#  - lclsgeom
+#  - networkfox
+   - opentelemetry-api
+   - opentelemetry-sdk
+   - opentelemetry-exporter-otlp-proto-grpc
+   - caproto
+   - mcp
+   - textual
 #
-# Create (solve for RHEL8 glibc 2.28, whatever machine runs it):
-#   CONDA_OVERRIDE_GLIBC=2.28 conda env create -n psana_<YYYYMMDD> -f psana_env_create_split.yaml
+# NOTE: The current repository was created in this way:
 #
-# Faster, same result:
-#   CONDA_OVERRIDE_GLIBC=2.28 mamba env create -n psana_<YYYYMMDD> -f psana_env_create_split.yaml
-#
-# Solve verified 2026-12-03 on PC107338 (mamba 2.9.0, one step, ~11 s) with:
-#   CONDA_OVERRIDE_GLIBC=2.28 mamba env create -n psana_20261203 -f psana_env_create_split.yaml --dry-run
-# Only python is pinned. Picked e.g. opencv 5.1.0, dask 2026.11.0, opentelemetry 1.45.1,
-# pyarrow 26.0.1, mcp 2.3.0, sysroot_linux-64 2.28.
-#
-# Why nodefaults (replaced "defaults" in channels):
-#   1. Matches what was built: all 646 packages in psana_20260904.txt came from
-#      conda-forge (642) or lcls-ii (4), none from defaults.
-#   2. Avoids mixing Anaconda (defaults) and conda-forge builds, which can break
-#      shared libraries or the solve.
-#   3. Licensing: Anaconda's channels fall under its terms of service (may need a
-#      paid license at SLAC's size); conda-forge is free.
-#   4. Consistent with daq_env_create_split.yaml, which already uses nodefaults.
-#   It also stops conda adding defaults from a user's .condarc.
+# - CONDA_OVERRIDE_GLIBC=2.17 conda env create  -n psana_20260405 --file psana_env_create_split.yamlCONDA_OVERRIDE_GLIBC=2.17 conda env create  -n psana_20260329 --file psana_env_create_split.yaml
+#  - conda activate 20260405
+#  - CONDA_OVERRIDE_GLIBC=2.17 conda install -c conda-forge git-lfs pytables
+#  - CONDA_OVERRIDE_GLIBC=2.17 conda install -c conda-forge "git<2.50"
+#  - CONDA_OVERRIDE_GLIBC=2.17 conda install -c lcls-ii -c conda-forge amityping psmon krtc p4p scikit-beam lclsgeom networkfox
